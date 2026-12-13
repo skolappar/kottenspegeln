@@ -240,10 +240,12 @@
     S.skärm = "överlägg";
     var procent = Math.round(100 * S.förstaRätt / RUNDA);
     spar("round_done", procent);
-    sAg("Rundan är klar. " + S.svarRätt + " av " + RUNDA + " rätt.");
-    var stegUpp = S.svarRätt >= 6 && S.niva < 3;
-    visaOverlay(S.svarRätt >= 6 ? "firar" : "hejar", "Rundan är klar!",
-      S.svarRätt + " av " + RUNDA + " rätt. " + S.stjärnor + " stjärnor totalt." +
+    /* Varje uppgift slutar rätt (barnet provar tills det blir rätt), så bara
+       rätt på första försöket säger något – och avgör om nivån går upp. */
+    sAg("Rundan är klar. " + S.förstaRätt + " av " + RUNDA + " rätt.");
+    var stegUpp = S.förstaRätt >= 6 && S.niva < 3;
+    visaOverlay(S.förstaRätt >= 6 ? "firar" : "hejar", "Rundan är klar!",
+      S.förstaRätt + " av " + RUNDA + " rätt på första försöket. " + S.stjärnor + " stjärnor totalt." +
       (stegUpp ? " Nu blir det svårare!" : ""),
       "En runda till →", function () {
         if (stegUpp) { S.niva++; }
